@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PostureGuard</title>
+  <link rel="stylesheet" href="popup-styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="popup-container">
+    <header class="popup-header">
+      <div class="logo">
+        <span class="logo-icon">🧍</span>
+        <span class="logo-text">PostureGuard</span>
+      </div>
+      <div class="status-indicator" id="statusIndicator">
+        <span class="status-dot"></span>
+        <span class="status-label" id="statusLabel">INACTIVE</span>
+      </div>
+    </header>
+
+    <div class="popup-content">
+      <!-- Camera Feed Section -->
+      <div class="camera-section">
+        <div class="camera-placeholder" id="cameraPlaceholder">
+          <div class="placeholder-icon">📷</div>
+          <div class="placeholder-text">Camera will appear here</div>
+        </div>
+        <video id="videoElement" style="display: none;"></video>
+        <canvas id="canvasElement" style="display: none;"></canvas>
+      </div>
+
+      <!-- Status Card -->
+      <div class="card">
+        <div class="card-title">⚡ Session Status</div>
+        <div class="session-time" id="sessionTime">00:00</div>
+        <div class="session-sublabel">elapsed time</div>
+        <div class="metrics-grid">
+          <div class="metric">
+            <div class="metric-label">Posture Score</div>
+            <div class="metric-value" id="postureScore">--</div>
+          </div>
+          <div class="metric">
+            <div class="metric-label">Slouch Time</div>
+            <div class="metric-value" id="slouchTime">0s</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Controls -->
+      <div class="controls">
+        <button id="startBtn" class="btn btn-primary">▶ Start Monitoring</button>
+        <button id="stopBtn" class="btn btn-secondary" disabled>■ Stop</button>
+      </div>
+
+      <!-- Settings -->
+      <div class="card">
+        <div class="card-title">⚙️ Settings</div>
+        <div class="setting-group">
+          <label for="slouchThreshold">Slouch Threshold (seconds):</label>
+          <input 
+            type="number" 
+            id="slouchThreshold" 
+            min="5" 
+            max="120" 
+            value="30" 
+            class="input-field"
+          >
+        </div>
+        <button id="updateSettingsBtn" class="btn btn-small">Update Settings</button>
+      </div>
+    </div>
+
+    <footer class="popup-footer">
+      <span class="version">v1.0.0</span>
+      <span class="separator">•</span>
+      <span class="credits">Powered by MediaPipe Pose</span>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
